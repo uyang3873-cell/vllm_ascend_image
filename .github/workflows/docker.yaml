@@ -1,0 +1,19 @@
+name: Save Docker Image
+
+on:
+  workflow_dispatch: # 支持手动点击运行
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save
+        run: |
+          docker pull quay.io/ascend/vllm-ascend:v0.22.1rc1
+          docker save quay.io/ascend/vllm-ascend:v0.22.1rc1 | gzip > vllm-ascend.tar.gz
+
+      - name: Upload Image Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vllm-ascend-image
+          path: vllm-ascend.tar.gz
